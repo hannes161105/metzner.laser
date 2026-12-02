@@ -218,6 +218,16 @@
   .ptiers{list-style:none;display:grid;gap:6px;margin:4px 0 6px;font-size:.93rem}
   .ptiers li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:5px;color:var(--muted)}
   .ptiers li b{color:var(--accent-2);white-space:nowrap;font-weight:600}
+  /* Motive */
+  .motive{margin-top:56px}
+  .motive-h{font-size:1.5rem}
+  .motive-sub{color:var(--muted);margin:8px 0 22px;max-width:60ch}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .mcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s}
+  .mcard:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .mcard img{display:block;width:100%;height:auto}
+  .mcard span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-weight:600}
+  .mcard span::after{content:"Anfragen →";color:var(--accent);font-weight:400;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -374,6 +384,21 @@
             <a class="btn primary" href="#kontakt" data-ask="Eigenes Motiv / Sonderanfertigung">Anfrage senden</a>
           </div>
         </article>
+      </div>
+
+      <!-- Motive Schnapskisten -->
+      <div class="motive" id="motive">
+        <h3 class="motive-h">Schnapskisten: Wähl dein Motiv</h3>
+        <p class="motive-sub">7 Deckel zur Auswahl – oder mit eigenem Namen oder Spruch. Tippe auf ein Motiv, um es direkt anzufragen.</p>
+        <div class="mgrid">
+          <a class="mcard" href="#kontakt" data-motiv="Klassisch"><img src="images/motive/motiv-a-klassisch.jpg" alt="Deckel-Motiv Klassisch: Schnapskiste – für die kurzen Momente" loading="lazy" width="892" height="592"><span>Klassisch</span></a>
+          <a class="mcard" href="#kontakt" data-motiv="Weihnachten"><img src="images/motive/motiv-b-weihnachten.jpg" alt="Deckel-Motiv Weihnachten: Frohe Weihnachten mit Tannen" loading="lazy" width="892" height="592"><span>Weihnachten</span></a>
+          <a class="mcard" href="#kontakt" data-motiv="Notfallkiste"><img src="images/motive/motiv-c-notfallkiste.jpg" alt="Deckel-Motiv Notfallkiste: Notfall-Schnapskiste – im Notfall Deckel öffnen" loading="lazy" width="892" height="592"><span>Notfallkiste</span></a>
+          <a class="mcard" href="#kontakt" data-motiv="Snapskist (Platt)"><img src="images/motive/motiv-d-plattdeutsch.jpg" alt="Deckel-Motiv Snapskist (Platt): Moin! Snapskist – Een geiht noch!" loading="lazy" width="892" height="592"><span>Snapskist (Platt)</span></a>
+          <a class="mcard" href="#kontakt" data-motiv="Stallapotheke"><img src="images/motive/motiv-e-stallapotheke.jpg" alt="Deckel-Motiv Stallapotheke: Stallapotheke mit Hufeisen" loading="lazy" width="892" height="592"><span>Stallapotheke</span></a>
+          <a class="mcard" href="#kontakt" data-motiv="Seelentröster"><img src="images/motive/motiv-f-seelentroester.jpg" alt="Deckel-Motiv Seelentröster: Seelentröster mit Herz" loading="lazy" width="892" height="592"><span>Seelentröster</span></a>
+          <a class="mcard" href="#kontakt" data-motiv="Feierabend"><img src="images/motive/motiv-g-feierabend.jpg" alt="Deckel-Motiv Feierabend: Feierabend-Kiste mit Sonnenuntergang" loading="lazy" width="892" height="592"><span>Feierabend</span></a>
+        </div>
       </div>
 
       <div class="price-note">
@@ -587,6 +612,12 @@
   document.querySelectorAll('[data-ask]').forEach(a => a.addEventListener('click', () => {
     const m = document.getElementById('msg');
     if (m && !m.value.trim()) m.value = 'Hallo, ich interessiere mich für: ' + a.dataset.ask + '.\n\n';
+  }));
+
+  // Motiv-Karten füllen das Formular mit dem gewählten Motiv
+  document.querySelectorAll('[data-motiv]').forEach(a => a.addEventListener('click', () => {
+    const m = document.getElementById('msg');
+    if (m) m.value = 'Hallo, ich hätte gern eine Schnapskiste mit dem Motiv „' + a.dataset.motiv + '“.\n\nAnzahl: \nWunschtermin: \n';
   }));
 
   // Kontaktformular → mailto
